@@ -9,10 +9,9 @@ class Solution {
         map.put(0,1);
         for(int i = 0 ; i< n ; i++ ){
             prefixSum += nums[i];
+            
+            count+=map.getOrDefault(prefixSum-k,0);
 
-            if(map.containsKey(prefixSum - k)){
-                count+=map.get(prefixSum-k);
-            }
             map.put(prefixSum,map.getOrDefault(prefixSum, 0) + 1);
         }
         return count;
